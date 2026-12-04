@@ -1,11 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="noir">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b0c">
   <meta name="description" content="Myriam Hajjaji — business analysis, digital transformation, product development and interactive data visualisation projects.">
   <title>Myriam Hajjaji — Portfolio</title>
+  <script>
+  /* Restore the reader's last selection without delaying the first paint. */
+  try {
+    if (localStorage.getItem('myriam-portfolio-edition') === 'paper') {
+      document.documentElement.dataset.theme = 'paper';
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f5f1e8');
+    }
+  } catch (_) { /* A local file may disallow storage; Noir remains the default. */ }
+  </script>
   <style>
   :root{color-scheme:dark;--black:#0b0b0c;--panel:#121213;--paper:#f4f3ef;--soft:#c6c6c3;--muted:#a8a8a8;--line:#464647;--line2:#303032;--serif:"Bodoni MT",Didot,"Times New Roman",Georgia,serif;--sans:"Helvetica Neue",Helvetica,Arial,sans-serif}
   *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:105px}body{margin:0;min-width:320px;background:var(--black);color:var(--paper);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:underline;text-underline-offset:5px}button{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}a:focus-visible,button:focus-visible,.map-pin:focus-visible,summary:focus-visible{outline:2px solid #fff;outline-offset:5px}::selection{background:#f2f2f2;color:#111}
@@ -47,14 +56,105 @@
 @media (max-width:700px){.map-places{left:3%;right:3%;top:8px;width:auto;max-width:none;padding:5px 6px 7px;background:linear-gradient(180deg,rgba(17,17,18,.92),rgba(17,17,18,.67))}.map-places-title{margin:0 0 5px;font-size:9px}.map-places-title span{font-size:9px}.map-place-links{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:0 1px 4px}.map-place-link{flex:none;min-height:28px;white-space:nowrap;font-size:11px}.map-place-n{font-size:9px}.diary-card{position:relative;left:auto;top:auto;width:100%;max-height:none;margin:0;border-left:0;border-right:0;padding:15px 16px 17px}.diary-content{gap:13px}.diary-photo{width:115px;height:100px}.diary-copy{font-size:13px}}
 @media (prefers-reduced-motion:reduce){.diary-photo,.map-place-link{transition:none!important}}
 
+
+  /* The two editorial editions use the same font stack, sizes and layout. */
+  :root[data-theme="paper"]{
+    color-scheme:light;
+    --black:#f5f1e8;       /* warm ivory stock */
+    --panel:#eee8dd;
+    --paper:#191816;       /* near-black ink */
+    --soft:#45413b;
+    --muted:#605b54;
+    --line:#aba397;
+    --line2:#d6cfc2;
+  }
+  body{transition:background-color .24s ease,color .24s ease}
+
+  /* Compact edition control — always in the top-right of the masthead. */
+  .header-actions{display:flex;align-items:center;justify-content:flex-end;gap:clamp(17px,2.2vw,33px);min-width:0}
+  .edition-toggle{flex:none;display:inline-flex;align-items:center;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--soft);cursor:pointer;white-space:nowrap;line-height:1;transition:border-color .18s ease,background .18s ease}
+  .edition-option{min-width:51px;padding:10px 11px;text-align:center;border-radius:999px;font:600 10px/1 var(--sans);text-transform:uppercase;letter-spacing:.10em;transition:background .18s,color .18s}
+  .edition-option.is-current{background:var(--paper);color:var(--black)}
+  .edition-toggle:hover{border-color:var(--paper)}
+  .edition-toggle:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+
+  /* Monochrome paper edition: original typographic scales remain untouched. */
+  :root[data-theme="paper"] .nav a:hover,
+  :root[data-theme="paper"] .nav a:focus-visible{color:var(--paper)}
+  :root[data-theme="paper"] .hero-intro p{color:#35322d}
+  :root[data-theme="paper"] .hero-intro .dotted{border-top-color:#5d5951}
+  :root[data-theme="paper"] .portrait-frame{border-color:#9b9489}
+  :root[data-theme="paper"] .portrait-frame:after{border-color:rgba(0,0,0,.25)}
+  :root[data-theme="paper"] .hero-mini:before{border-color:#787169}
+  :root[data-theme="paper"] .project-label{color:#4a443d;border-color:#999085}
+  :root[data-theme="paper"] .project-card .credit{color:#686158}
+  :root[data-theme="paper"] .text-link:hover{color:#625b53}
+  :root[data-theme="paper"] .cv-download{border-color:#787168}
+  :root[data-theme="paper"] .cv-download:hover{background:var(--paper);color:var(--black)}
+  :root[data-theme="paper"] .cv-group,
+  :root[data-theme="paper"] .cv-group:last-child{border-color:#a7a094}
+  :root[data-theme="paper"] .cv-entry{border-top-color:#d4cec4}
+  :root[data-theme="paper"] .cv-entry .date{color:#5c574f}
+  :root[data-theme="paper"] .cv-entry p,
+  :root[data-theme="paper"] .cv-entry ul{color:#46413b}
+  :root[data-theme="paper"] .skills li{color:#484139;border-color:#9f978b}
+  :root[data-theme="paper"] .site-footer p{color:#69635c}
+  :root[data-theme="paper"] .site-footer a{color:#302c28}
+  :root[data-theme="paper"] a:focus-visible,
+  :root[data-theme="paper"] button:focus-visible,
+  :root[data-theme="paper"] summary:focus-visible{outline-color:#24211e}
+  :root[data-theme="paper"] ::selection{background:#292724;color:#f8f4ed}
+
+  /* The map is intentionally the same charcoal cartographic insert in both
+     editions, so the route and all diary interactions remain visually identical. */
+  :root[data-theme="paper"] .map-panel{
+    --paper:#f4f3ef;--black:#0b0b0c;--soft:#c6c6c3;--muted:#a8a8a8;
+    --line:#464647;--line2:#303032;
+    color:#f4f3ef;
+  }
+  :root[data-theme="paper"] .map-panel button:focus-visible,
+  :root[data-theme="paper"] .map-panel .map-pin:focus-visible{outline-color:#fff}
+
+  /* The chart itself remains untouched in its own iframe. Only the surrounding
+     modal chrome adopts the selected edition. */
+  :root[data-theme="paper"] dialog.chart-dialog{background:#f5f1e8;color:#191816;border-color:#ada599}
+  :root[data-theme="paper"] .dialog-top{border-bottom-color:#c9c1b5}
+  :root[data-theme="paper"] .dialog-close{color:#25221e;border-color:#716a61}
+  :root[data-theme="paper"] .dialog-close:hover{background:#191816;color:#f5f1e8}
+
+  /* A brief animated paper sweep conceals the palette change at mid-turn. */
+  .page-turn{position:fixed;inset:0;z-index:1000;pointer-events:none;visibility:hidden;overflow:hidden}
+  .page-turn.is-turning{visibility:visible}
+  .page-turn::before{content:"";position:absolute;inset:-2px;width:calc(100% + 4px);background:var(--turn-sheet,#f5f1e8);border-left:1px solid rgba(93,80,66,.17);box-shadow:-22px 0 55px rgba(0,0,0,.13);transform:translateX(104%) skewX(-8deg)}
+  .page-turn.is-turning::before{animation:editorial-page-turn .74s cubic-bezier(.46,.03,.42,1) both}
+  @keyframes editorial-page-turn{
+    0%{transform:translateX(104%) skewX(-8deg)}
+    46%{transform:translateX(0) skewX(0)}
+    54%{transform:translateX(0) skewX(0)}
+    100%{transform:translateX(-104%) skewX(8deg)}
+  }
+  @media(max-width:1050px){.header-actions{gap:15px}.nav{gap:12px}}
+  @media(max-width:700px){
+    .site-header{position:relative}
+    .header-actions{width:100%;justify-content:flex-start}
+    .edition-toggle{position:absolute;top:19px;right:clamp(22px,5.6vw,84px)}
+  }
+  @media(prefers-reduced-motion:reduce){.page-turn.is-turning::before{animation:none}.page-turn{visibility:hidden!important}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
  <a class="brand" href="#about" aria-label="Myriam Hajjaji, back to top"><span>MYRIAM</span><span>HAJJAJI</span></a>
- <nav class="nav" aria-label="Primary navigation"><a href="#about">01 — About me</a><a href="#projects">02 — Projects</a><a href="#cv">03 — CV</a><a href="#more">04 — More information</a></nav>
+  <div class="header-actions">
+    <nav class="nav" aria-label="Primary navigation"><a href="#about">01 — About me</a><a href="#projects">02 — Projects</a><a href="#cv">03 — CV</a><a href="#more">04 — More information</a></nav>
+    <button type="button" id="edition-toggle" class="edition-toggle" aria-label="Switch to Paper, light theme" aria-pressed="false" title="Switch between Noir and Paper editions">
+      <span class="edition-option edition-noir is-current">Noir</span><span class="edition-option edition-paper">Paper</span>
+    </button>
+  </div>
 </header>
+<div class="page-turn" id="page-turn" aria-hidden="true"></div>
 <main id="main">
 <section id="about" class="wrap" aria-labelledby="intro-name">
  <div class="hero">
@@ -321,6 +421,34 @@
  document.getElementById('close-chart').addEventListener('click',()=>modal.close());
  modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
  modal.addEventListener('close',()=>{frame.removeAttribute('src');if(lastTrigger)lastTrigger.focus()});
+
+ // Editorial edition switch: Noir is the default, Paper is saved when selected.
+ const editionToggle=document.getElementById('edition-toggle');
+ const pageTurn=document.getElementById('page-turn');
+ const editionMeta=document.querySelector('meta[name="theme-color"]');
+ const editionMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let editionTurning=false;
+ function applyEdition(next){
+  document.documentElement.dataset.theme=next;
+  editionMeta.setAttribute('content',next==='paper'?'#f5f1e8':'#0b0b0c');
+  editionToggle.querySelector('.edition-noir').classList.toggle('is-current',next==='noir');
+  editionToggle.querySelector('.edition-paper').classList.toggle('is-current',next==='paper');
+  editionToggle.setAttribute('aria-pressed',String(next==='paper'));
+  editionToggle.setAttribute('aria-label',next==='paper'?'Switch to Noir, dark theme':'Switch to Paper, light theme');
+  editionToggle.title=next==='paper'?'Switch to Noir edition':'Switch to Paper edition';
+  try{localStorage.setItem('myriam-portfolio-edition',next)}catch(_){/* Storage optional. */}
+ }
+ applyEdition(document.documentElement.dataset.theme==='paper'?'paper':'noir');
+ editionToggle.addEventListener('click',()=>{
+  if(editionTurning)return;
+  const next=document.documentElement.dataset.theme==='noir'?'paper':'noir';
+  if(editionMotion.matches){applyEdition(next);return}
+  editionTurning=true;
+  pageTurn.style.setProperty('--turn-sheet',next==='paper'?'#f5f1e8':'#0b0b0c');
+  pageTurn.classList.add('is-turning');
+  window.setTimeout(()=>applyEdition(next),360);
+  window.setTimeout(()=>{pageTurn.classList.remove('is-turning');editionTurning=false},760);
+ });
 })();
 </script>
 </body>
