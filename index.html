@@ -24,7 +24,30 @@
   @media(max-width:700px){.site-header{align-items:flex-start;flex-direction:column;gap:20px}.nav{justify-content:flex-start;gap:16px 22px}.nav a{font-size:10px}.hero{grid-template-columns:1fr;padding-top:53px;gap:40px}.hero h1{font-size:clamp(70px,18vw,128px);margin-bottom:29px}.hero-topline{margin-bottom:45px}.hero-portrait{max-width:460px;margin:0 auto;min-height:0;width:85%}.photo-tag{right:-10px}.journey-head,.cv-layout,.info-layout{grid-template-columns:1fr}.journey-head{gap:18px}.journey-description{max-width:560px}.map-header{padding:14px 15px}.map-header .map-status{font-size:10px}.map-svg{min-height:210px;max-height:none}.map-caption{padding:0 15px 12px}.map-controls{padding:18px 15px;grid-template-columns:1fr}.transport{justify-content:flex-start}.stops{grid-template-columns:repeat(2,1fr)}.stops li:nth-child(odd){border-left:0}.stops li:nth-child(even){border-left:1px solid var(--line2)}.stops li:nth-child(n+3){border-top:1px solid var(--line2)}.stop-choice{min-height:88px;padding:13px 15px}.stop-city{font-size:22px}.projects-grid{grid-template-columns:1fr;gap:65px}.projects-head{align-items:flex-start;flex-direction:column}.cv-layout{gap:20px}.cv-lead p{max-width:620px}.site-footer{flex-direction:column}.display-head{font-size:clamp(52px,13vw,85px)}.map-svg .map-type{font-size:21px}}
   @media(max-width:420px){.hero h1{font-size:clamp(62px,17.4vw,84px)}.hero-intro{gap:14px}.hero-portrait{width:90%}.map-controls{gap:14px}.current-stop .count{font-size:35px}.current-stop .city-name{font-size:31px}.control-btn{padding:10px 12px;font-size:10px}.cv-entry{grid-template-columns:1fr}.cv-entry .date{grid-column:1}.project-card h3{font-size:39px}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-  </style>
+  
+/* A personal diary, revealed only when the journey is not playing. */
+.map-places{position:absolute;z-index:7;left:30%;top:8.5%;width:34%;max-width:420px;padding:12px 10px 14px;background:linear-gradient(90deg,rgba(17,17,18,.87),rgba(17,17,18,.60) 88%,transparent);color:#f5f5f5}
+.map-places[hidden],.diary-card[hidden]{display:none!important}
+.map-places-title{font-size:10px;font-weight:700;letter-spacing:.18em;margin:0 0 13px;color:#fff}
+.map-places-title span{font-size:9px;font-weight:400;letter-spacing:.12em;color:#b6b6b6}
+.map-place-links{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px}
+.map-place-link{display:flex;align-items:center;gap:8px;min-width:0;min-height:29px;text-align:left;background:none;border:0;border-bottom:1px solid #454548;color:#e3e3e3;cursor:pointer;padding:4px 0;font-size:12px;line-height:1.25;letter-spacing:.005em;transition:color .2s,border-color .2s}
+.map-place-link .map-place-n{font-size:10px;letter-spacing:.08em;color:#89898c;flex:none}
+.map-place-link:hover,.map-place-link:focus-visible,.map-place-link[aria-current="location"]{color:#fff;border-bottom-color:#f2f2f2}
+.map-place-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.diary-card{position:absolute;z-index:9;left:30%;top:4%;width:min(390px,39%);max-height:93%;overflow-y:auto;padding:18px 20px 13px;border:1px solid #76767a;background:rgba(16,16,17,.97);box-shadow:0 12px 50px rgba(0,0,0,.45);color:#f7f7f6;scrollbar-color:#777 #181818}
+.diary-card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.diary-chapter,.diary-card-bottom,.diary-stage{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#bababa}
+.diary-close{background:none;border:0;color:#f2f2f2;font-size:24px;line-height:1;padding:0 1px;cursor:pointer}.diary-close:hover{color:#bbb}
+.diary-dates{font-size:12px;color:#bbb;margin:11px 0 2px}.diary-title{font:400 clamp(30px,3.4vw,44px)/1.04 var(--serif);letter-spacing:-.045em;margin:0 0 5px}
+.diary-stage{margin:0 0 17px;color:#e1e1e1}.diary-content{display:flex;gap:16px;align-items:flex-start}.diary-photo{display:block;flex:none;width:142px;height:115px;max-width:43%;object-fit:cover;filter:grayscale(100%);transition:filter .4s ease;cursor:default}.diary-photo:hover,.diary-photo:focus-visible,.diary-photo.is-colour{filter:grayscale(0%)}
+.diary-photo:focus-visible{outline:2px solid white;outline-offset:3px}.diary-copy{font-size:13px;line-height:1.62;color:#e1e1e1;margin:0;max-height:none}
+.diary-card-bottom{border-top:1px solid #444;padding-top:11px;margin-top:17px;display:flex;align-items:center;justify-content:space-between;gap:9px}.diary-next{border:0;padding:3px 0;color:#fff;background:none;font-size:10px;font-weight:650;letter-spacing:.13em;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.diary-next:hover{color:#aaa}
+@media (max-width:900px){.map-places{left:26%;width:43%;top:5%}.map-place-link{font-size:11px;min-height:27px}.map-place-links{gap:3px 10px}.diary-card{left:25%;width:47%;top:3%;padding:13px 15px}.diary-photo{width:100px;height:91px}.diary-copy{font-size:12px}}
+@media (max-width:700px){.map-places{left:3%;right:3%;top:8px;width:auto;max-width:none;padding:5px 6px 7px;background:linear-gradient(180deg,rgba(17,17,18,.92),rgba(17,17,18,.67))}.map-places-title{margin:0 0 5px;font-size:9px}.map-places-title span{font-size:9px}.map-place-links{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;scrollbar-width:thin;padding:0 1px 4px}.map-place-link{flex:none;min-height:28px;white-space:nowrap;font-size:11px}.map-place-n{font-size:9px}.diary-card{position:relative;left:auto;top:auto;width:100%;max-height:none;margin:0;border-left:0;border-right:0;padding:15px 16px 17px}.diary-content{gap:13px}.diary-photo{width:115px;height:100px}.diary-copy{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.diary-photo,.map-place-link{transition:none!important}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +68,7 @@
  </div>
  <div class="rule"></div>
  <div class="section" style="border-top:0" aria-labelledby="map-title">
-  <div class="journey-head"><div><p class="eyebrow">01 / About me</p><h2 id="map-title" class="display-head">A life <em>in places.</em></h2></div><p class="journey-description">Rather than another long biography, here are the places I’ve lived — in order. Click a stop, or let the little plane take you along.</p></div>
+  <div class="journey-head"><div><p class="eyebrow">01 / About me</p><h2 id="map-title" class="display-head">A life <em>in places.</em></h2></div><p class="journey-description">Rather than another long biography, here are the places I’ve lived — in order. When the plane is still, click a place name to open a chapter, or press Play to follow the journey.</p></div>
   <div class="map-panel">
     <div class="map-header"><span class="eyebrow">A personal itinerary</span><span class="map-status" id="map-status" aria-live="polite">01 / 09 — Paris, France</span></div>
     <div class="map-viewport"><svg id="journey-map" class="map-svg" viewBox="0 0 1180 500" role="img" aria-label="Interactive route map from Paris to New York, Paris, Betteshanger, Lille, Warwick, Tunis, Coventry and London">
@@ -147,7 +170,20 @@
 <g class="map-pin" role="button" tabindex="0" data-stop="8" aria-label="Show London" transform="translate(923.51,176.74)"><circle class="pin-halo" r="15"/><circle class="pin-dot" r="4.5"/><title>London</title></g></g>
       <text id="stage-note" class="stage-note" x="949.87" y="186">Born</text>
       <g id="plane" transform="translate(950 200)" pointer-events="none"><circle r="20" fill="#111112" fill-opacity=".85" stroke="#fff" stroke-opacity=".45"/><path class="plane-symbol" d="M0,-16 L4,-4 L17,5 L17,8 L3,4 L3,13 L7,17 L7,20 L0,18 L-7,20 L-7,17 L-3,13 L-3,4 L-17,8 L-17,5 L-4,-4 Z" transform="scale(.72)"/></g>
-    </svg></div>
+    </svg>
+    <nav id="map-places" class="map-places" aria-label="Places to explore on the map">
+      <p class="map-places-title">THE PLACES <span> / CLICK TO EXPLORE</span></p>
+      <div class="map-place-links"><button class="map-place-link" type="button" data-chapter="0" aria-label="Open chapter 1: Paris — Born"><span class="map-place-n">01</span><span>Paris — Born</span></button><button class="map-place-link" type="button" data-chapter="1" aria-label="Open chapter 2: New York — Childhood"><span class="map-place-n">02</span><span>New York</span></button><button class="map-place-link" type="button" data-chapter="2" aria-label="Open chapter 3: Paris — School"><span class="map-place-n">03</span><span>Paris — School</span></button><button class="map-place-link" type="button" data-chapter="3" aria-label="Open chapter 4: Betteshanger — Middle School"><span class="map-place-n">04</span><span>Betteshanger</span></button><button class="map-place-link" type="button" data-chapter="4" aria-label="Open chapter 5: Lille — High School"><span class="map-place-n">05</span><span>Lille</span></button><button class="map-place-link" type="button" data-chapter="5" aria-label="Open chapter 6: Warwick — Undergraduate Degree"><span class="map-place-n">06</span><span>Warwick</span></button><button class="map-place-link" type="button" data-chapter="6" aria-label="Open chapter 7: Tunis — Holberton School Programme"><span class="map-place-n">07</span><span>Tunis</span></button><button class="map-place-link" type="button" data-chapter="7" aria-label="Open chapter 8: Coventry — Work"><span class="map-place-n">08</span><span>Coventry</span></button><button class="map-place-link" type="button" data-chapter="8" aria-label="Open chapter 9: London — Master’s Degree"><span class="map-place-n">09</span><span>London</span></button></div>
+    </nav>
+    <aside id="diary-card" class="diary-card" aria-labelledby="diary-title" hidden>
+      <div class="diary-card-top"><span id="diary-chapter" class="diary-chapter">CHAPTER 01 / 09</span><button id="diary-close" class="diary-close" type="button" aria-label="Close diary card">×</button></div>
+      <p class="diary-dates" id="diary-dates"></p>
+      <h3 id="diary-title" class="diary-title"></h3>
+      <p id="diary-stage" class="diary-stage"></p>
+      <div class="diary-content"><img id="diary-photo" class="diary-photo" src="diary-paris-born.webp" alt="Family photograph outdoors with a baby" loading="lazy" width="165" height="128" tabindex="0" title="Hover or tap to see the photograph in colour"><p id="diary-copy" class="diary-copy"></p></div>
+      <div class="diary-card-bottom"><span>A PERSONAL ARCHIVE</span><button id="diary-next" class="diary-next" type="button">NEXT CHAPTER ↗</button></div>
+    </aside>
+    </div>
     <p class="map-caption">Map locations are approximate city or regional markers, not precise addresses.</p>
     <div class="map-controls"><div class="current-stop"><span class="count" id="stop-counter">01</span><div><span class="city-name" id="stop-title">Paris</span><span class="country-name" id="stop-country">France</span></div></div><div class="transport"><button type="button" class="control-btn" id="prev-stop" aria-label="Previous stop" disabled>← Previous</button><button type="button" class="control-btn" id="next-stop">Next →</button><button type="button" class="control-btn primary" id="play-route">▶ Play the journey</button></div></div>
   </div>
@@ -180,6 +216,7 @@
 (function(){
  'use strict';
  const stops=[{"name":"Paris","country":"France","x":949.87,"y":209.07,"label":"Born"},{"name":"New York","country":"USA","x":138.13,"y":308.38,"label":"Childhood"},{"name":"Paris","country":"France","x":949.87,"y":209.07,"label":"School"},{"name":"Betteshanger","country":"UK","x":938.36,"y":172.95,"label":"Middle School"},{"name":"Lille","country":"France","x":957.37,"y":187.45,"label":"High School"},{"name":"Warwick","country":"UK","x":908.71,"y":165.77,"label":"Undergraduate Degree"},{"name":"Tunis","country":"Tunisia","x":1033.1,"y":356.02,"label":"Holberton School Programme"},{"name":"Coventry","country":"UK","x":916.02,"y":171.83,"label":"Work"},{"name":"London","country":"UK","x":923.51,"y":176.74,"label":"Master’s Degree"}];
+ const diaries=[{"name":"Paris","stage":"Born","dates":"2003–2005","url":"diary-paris-born.webp","alt":"Family photograph outdoors with a baby","text":"I was born in Paris in 2003."},{"name":"New York","stage":"Childhood","dates":"2005–2009","url":"diary-new-york.webp","alt":"Child wearing a pumpkin costume outdoors at Halloween","text":"My family and I moved to New York when I was 2. I lived there for 4 years, and that’s where we adopted our family cat and where I developed my love for Halloween!"},{"name":"Paris","stage":"School","dates":"2009–2015","url":"diary-paris-school.webp","alt":"Two people sitting together indoors for a photograph","text":"I moved back to Paris when I was 6 and spent all my primary school years there. I took Modern Jazz dance and pottery classes during those years!"},{"name":"Betteshanger","stage":"Middle School","dates":"2015–2016","url":"diary-betteshanger.webp","alt":"Person running on an outdoor athletics track","text":"When I was 12, I spent a year of middle school in the UK. I learned how to play hockey and netball!"},{"name":"Lille","stage":"High School","dates":"2016–2021","url":"diary-lille.webp","alt":"Group of students in a classroom wearing face masks","text":"I spent the end of my middle school and high school years in an international boarding school in Lille. I learned all about train strikes before I was even an adult!"},{"name":"Warwick","stage":"Undergraduate Degree","dates":"2021–2025","url":"diary-warwick.webp","alt":"Group photograph at a Halloween costume party","text":"I studied Philosophy, Politics and Economics at Warwick University. I started a yearly tradition of hosting Halloween parties with my friends there!"},{"name":"Tunis","stage":"Holberton School Programme","dates":"2025","url":"diary-tunis.webp","alt":"Two people posing by the sea at sunset","text":"I spent six months studying web development in Tunis. I spent a lot of time with my family in Tunis. I also improved my Arabic a lot and can almost pretend it’s my native language for the first five minutes in the souk!"},{"name":"Coventry","stage":"Work","dates":"2025–2026","url":"diary-coventry.webp","alt":"Group portrait at a professional gathering","text":"I got my first job after graduating at Mosaic Shifter and gained experience in digital transformation and product development. I had so much fun working in a start-up. I was so excited to be trusted with so much responsibility this early in my career!"},{"name":"London","stage":"Master’s Degree","dates":"2026","url":"diary-london.webp","alt":"London skyline and River Thames at sunset","text":"I am now very excited to be pursuing my Master’s degree in People Analytics and Human-Centric Management at UCL. I’m really enjoying furthering my education and living in a city as amazing as London."}];
  const paths=Array.from(document.querySelectorAll('.route-leg'));
   const pins=Array.from(document.querySelectorAll('.map-pin'));
  const plane=document.getElementById('plane');
@@ -187,6 +224,35 @@
  const prev=document.getElementById('prev-stop');
  const next=document.getElementById('next-stop');
  const play=document.getElementById('play-route');
+ const mapPlaces=document.getElementById('map-places');
+ const chapterButtons=Array.from(document.querySelectorAll('.map-place-link'));
+ const diaryCard=document.getElementById('diary-card');
+ const diaryPhoto=document.getElementById('diary-photo');
+ let diaryOpen=false;
+ function refreshChapters(){
+  mapPlaces.hidden=playing||diaryOpen;
+  chapterButtons.forEach((btn,i)=>{
+   if(selected===i)btn.setAttribute('aria-current','location');
+   else btn.removeAttribute('aria-current');
+  });
+ }
+ function closeDiary(){diaryOpen=false;diaryCard.hidden=true;refreshChapters()}
+ function openDiary(i){
+  const d=diaries[i];
+  diaryOpen=true;
+  document.getElementById('diary-chapter').textContent=`CHAPTER ${String(i+1).padStart(2,'0')} / 09`;
+  document.getElementById('diary-title').textContent=d.name;
+  document.getElementById('diary-dates').textContent=d.dates;
+  document.getElementById('diary-stage').textContent=d.stage;
+  document.getElementById('diary-copy').textContent=d.text;
+  diaryPhoto.classList.remove('is-colour');
+  diaryPhoto.src=d.url;
+  diaryPhoto.alt=d.alt;
+  document.getElementById('diary-next').textContent=i===diaries.length-1?'FIRST CHAPTER ↗':'NEXT CHAPTER ↗';
+  diaryCard.hidden=false;
+  refreshChapters();
+ }
+
  const reducesMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  let selected=0; let flightId=0; let playing=false;
  function positionPlane(x,y,angle){plane.setAttribute('transform',`translate(${x} ${y}) rotate(${angle||0})`)}
@@ -203,8 +269,9 @@
   const noteY=Math.max(28,s.y-24);
   stageNote.setAttribute('y',noteY);
   paths.forEach((p,i)=>{p.classList.toggle('is-visited',i<selected);p.classList.toggle('is-active',i===selected-1)});
+  refreshChapters();
  }
- function cancelFlight(){flightId++;playing=false;play.textContent='▶ Play the journey'}
+ function cancelFlight(){flightId++;playing=false;play.textContent='▶ Play the journey';refreshChapters()}
  function flyTo(index,onDone){
   const tok=++flightId;const start=stops[selected],end=stops[index];
   if(reducesMotion||index===selected){selected=index;positionPlane(end.x,end.y,0);render();if(onDone)onDone();return}
@@ -224,13 +291,23 @@
   }
   requestAnimationFrame(tick);
  }
- function selectStop(index){cancelFlight();flyTo(Math.min(stops.length-1,Math.max(0,index)))}
- pins.forEach(p=>{p.addEventListener('click',()=>selectStop(+p.dataset.stop));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectStop(+p.dataset.stop)}})});
+ function selectStop(index,showDiary=false){
+  cancelFlight();closeDiary();
+  const target=Math.min(stops.length-1,Math.max(0,index));
+  flyTo(target,()=>{if(showDiary)openDiary(target)});
+ }
+ pins.forEach(p=>{p.addEventListener('click',()=>selectStop(+p.dataset.stop,true));p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectStop(+p.dataset.stop,true)}})});
+ chapterButtons.forEach(btn=>btn.addEventListener('click',()=>selectStop(+btn.dataset.chapter,true)));
+ document.getElementById('diary-close').addEventListener('click',()=>{closeDiary();mapPlaces.querySelector(`[data-chapter="${selected}"]`)?.focus()});
+ diaryPhoto.addEventListener('click',()=>{if(window.matchMedia('(hover: none)').matches)diaryPhoto.classList.toggle('is-colour')});
+ diaryPhoto.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();diaryPhoto.classList.toggle('is-colour')}});
+ document.getElementById('diary-next').addEventListener('click',()=>selectStop((selected+1)%stops.length,true));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&diaryOpen){closeDiary()}});
  prev.addEventListener('click',()=>selectStop(selected-1));
  next.addEventListener('click',()=>selectStop(selected+1));
  play.addEventListener('click',()=>{
   if(playing){cancelFlight();return}
-  cancelFlight();playing=true;play.textContent='Ⅱ Pause journey';
+  cancelFlight();closeDiary();playing=true;play.textContent='Ⅱ Pause journey';refreshChapters();
   selected=0;positionPlane(stops[0].x,stops[0].y,0);render();
   function advance(){if(!playing)return;if(selected>=stops.length-1){cancelFlight();play.textContent='↻ Replay journey';return}flyTo(selected+1,()=>{if(playing){window.setTimeout(advance,reducesMotion?700:350)}})}
   window.setTimeout(advance,400);
